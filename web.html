@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 15px 30px;
+            text-align: center;
+        }
+
+        nav {
+            background: #0055a5;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #003366;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th {
+            background: #003366;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        .btn {
+            background: #003366;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0055a5;
+        }
+
+        footer {
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>College Management System</h1>
+</header>
+
+<nav>
+    <a href="#students">Students</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#courses">Courses</a>
+    <a href="#departments">Departments</a>
+</nav>
+
+<div class="container">
+
+    <!-- Students Section -->
+    <div id="students" class="card">
+        <h2>Student Records</h2>
+        <button class="btn" onclick="addStudent()">+ Add Student</button>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Program</th>
+                <th>Year</th>
+            </tr>
+            <tbody id="studentTable">
+                <tr>
+                    <td>101</td>
+                    <td>Sarah Parker</td>
+                    <td>Computer Science</td>
+                    <td>2nd</td>
+                </tr>
+                <tr>
+                    <td>102</td>
+                    <td>John Smith</td>
+                    <td>Business Administration</td>
+                    <td>3rd</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Teachers Section -->
+    <div id="teachers" class="card">
+        <h2>Teacher Directory</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+            </tr>
+            <tr>
+                <td>T01</td>
+                <td>Dr. Angela Ruiz</td>
+                <td>Computer Science</td>
+            </tr>
+            <tr>
+                <td>T02</td>
+                <td>Prof. Daniel Young</td>
+                <td>Mathematics</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Courses Section -->
+    <div id="courses" class="card">
+        <h2>Course List</h2>
+        <ul>
+            <li>CS101 – Introduction to Programming</li>
+            <li>CS202 – Data Structures</li>
+            <li>MATH301 – Calculus III</li>
+            <li>BIZ201 – Marketing Principles</li>
+        </ul>
+    </div>
+
+    <!-- Departments Section -->
+    <div id="departments" class="card">
+        <h2>Departments</h2>
+        <ul>
+            <li>Computer Science</li>
+            <li>School of Business</li>
+            <li>Mathematics</li>
+            <li>Engineering</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    Copyright © 2025 College Management System
+</footer>
+
+<script>
+    function addStudent() {
+        let name = prompt("Enter student name:");
+        let program = prompt("Enter program:");
+        let year = prompt("Enter year:");
+        let table = document.getElementById("studentTable");
+
+        if (name && program && year) {
+            let newRow = table.insertRow();
+            newRow.innerHTML = `
+                <td>${Math.floor(Math.random()*900)+100}</td>
+                <td>${name}</td>
+                <td>${program}</td>
+                <td>${year}</td>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
